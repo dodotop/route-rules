@@ -1,0 +1,32 @@
+# name: regions
+# format: mihomo-domain-yaml
+# rules: 27 (suffix=27, exact=0, ip=0)
+# repo: https://github.com/dodotop/route-rules
+payload:
+  - '+.at'
+  - '+.au'
+  - '+.be'
+  - '+.ca'
+  - '+.ch'
+  - '+.de'
+  - '+.dk'
+  - '+.es'
+  - '+.eu'
+  - '+.fi'
+  - '+.fr'
+  - '+.hk'
+  - '+.ie'
+  - '+.it'
+  - '+.jp'
+  - '+.kr'
+  - '+.mo'
+  - '+.nl'
+  - '+.no'
+  - '+.nz'
+  - '+.pl'
+  - '+.pt'
+  - '+.se'
+  - '+.sg'
+  - '+.tw'
+  - '+.uk'
+  - '+.us'

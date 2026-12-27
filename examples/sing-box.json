@@ -1,0 +1,207 @@
+{
+  "route": {
+    "rule_set": [
+      {
+        "tag": "direct",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/direct.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "private",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/private.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "unban",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/unban.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "apple-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/apple-cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "google-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/google-cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "microsoft-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/microsoft-cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "ai",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/ai.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "youtube",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/youtube.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "streaming",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/streaming.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "meta",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/meta.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "dev",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/dev.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "microsoft",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/microsoft.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "telegram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/telegram.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "google",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/google.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "proxy",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/proxy.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "gfw",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/gfw.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "regions",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/regions.srs",
+        "update_interval": "1d"
+      },
+      {
+        "tag": "cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/dodotop/route-rules/rules/sing-box/cn.srs",
+        "update_interval": "1d"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "direct",
+        "outbound": "DIRECT"
+      },
+      {
+        "rule_set": "private",
+        "outbound": "DIRECT"
+      },
+      {
+        "rule_set": "unban",
+        "outbound": "DIRECT"
+      },
+      {
+        "rule_set": "apple-cn",
+        "outbound": "DIRECT"
+      },
+      {
+        "rule_set": "google-cn",
+        "outbound": "DIRECT"
+      },
+      {
+        "rule_set": "microsoft-cn",
+        "outbound": "DIRECT"
+      },
+      {
+        "rule_set": "ai",
+        "outbound": "Ai"
+      },
+      {
+        "rule_set": "youtube",
+        "outbound": "Youtube"
+      },
+      {
+        "rule_set": "streaming",
+        "outbound": "Streaming"
+      },
+      {
+        "rule_set": "meta",
+        "outbound": "Meta"
+      },
+      {
+        "rule_set": "dev",
+        "outbound": "Dev"
+      },
+      {
+        "rule_set": "microsoft",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "telegram",
+        "outbound": "Telegram"
+      },
+      {
+        "rule_set": "google",
+        "outbound": "Google"
+      },
+      {
+        "rule_set": "proxy",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "gfw",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "regions",
+        "outbound": "Proxy"
+      },
+      {
+        "rule_set": "cn",
+        "outbound": "DIRECT"
+      }
+    ],
+    "final": "Proxy"
+  }
+}

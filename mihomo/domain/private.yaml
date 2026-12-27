@@ -1,0 +1,7 @@
+# name: private
+# format: mihomo-domain-yaml
+# rules: 2 (suffix=2, exact=0, ip=0)
+# repo: https://github.com/dodotop/route-rules
+payload:
+  - '+.home.arpa'
+  - '+.local'

@@ -1,0 +1,16 @@
+# name: onedrive
+# format: mihomo-domain-yaml
+# rules: 11 (suffix=11, exact=0, ip=0)
+# repo: https://github.com/dodotop/route-rules
+payload:
+  - '+.1drv.com'
+  - '+.1drv.ms'
+  - '+.livefilestore.com'
+  - '+.onedrive.co'
+  - '+.onedrive.co.uk'
+  - '+.onedrive.com'
+  - '+.onedrive.eu'
+  - '+.onedrive.live.com'
+  - '+.onedrive.net'
+  - '+.onedrive.org'
+  - '+.storage.live.com'

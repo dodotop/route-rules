@@ -1,0 +1,7 @@
+# name: google
+# format: mihomo-ipcidr-yaml
+# rules: 2 (suffix=0, exact=0, ip=2)
+# repo: https://github.com/dodotop/route-rules
+payload:
+  - '8.8.8.8/32'
+  - '2001:4860:4860::8888/128'

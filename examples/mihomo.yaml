@@ -1,0 +1,191 @@
+# Illustrative Mihomo rule-providers + rules snippet from https://github.com/dodotop/route-rules
+# Atomic service views appear before composed bundles; ipcidr entries exist only for views with IP rules.
+
+rule-providers:
+  direct-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/direct.mrs
+    path: ./ruleset/direct-domain.mrs
+    interval: 86400
+  private-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/private.mrs
+    path: ./ruleset/private-domain.mrs
+    interval: 86400
+  private-ipcidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/ipcidr/private.mrs
+    path: ./ruleset/private-ipcidr.mrs
+    interval: 86400
+  unban-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/unban.mrs
+    path: ./ruleset/unban-domain.mrs
+    interval: 86400
+  apple-cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/apple-cn.mrs
+    path: ./ruleset/apple-cn-domain.mrs
+    interval: 86400
+  google-cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/google-cn.mrs
+    path: ./ruleset/google-cn-domain.mrs
+    interval: 86400
+  microsoft-cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/microsoft-cn.mrs
+    path: ./ruleset/microsoft-cn-domain.mrs
+    interval: 86400
+  ai-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/ai.mrs
+    path: ./ruleset/ai-domain.mrs
+    interval: 86400
+  youtube-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/youtube.mrs
+    path: ./ruleset/youtube-domain.mrs
+    interval: 86400
+  streaming-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/streaming.mrs
+    path: ./ruleset/streaming-domain.mrs
+    interval: 86400
+  meta-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/meta.mrs
+    path: ./ruleset/meta-domain.mrs
+    interval: 86400
+  dev-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/dev.mrs
+    path: ./ruleset/dev-domain.mrs
+    interval: 86400
+  microsoft-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/microsoft.mrs
+    path: ./ruleset/microsoft-domain.mrs
+    interval: 86400
+  telegram-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/telegram.mrs
+    path: ./ruleset/telegram-domain.mrs
+    interval: 86400
+  telegram-ipcidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/ipcidr/telegram.mrs
+    path: ./ruleset/telegram-ipcidr.mrs
+    interval: 86400
+  google-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/google.mrs
+    path: ./ruleset/google-domain.mrs
+    interval: 86400
+  google-ipcidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/ipcidr/google.mrs
+    path: ./ruleset/google-ipcidr.mrs
+    interval: 86400
+  proxy-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/proxy.mrs
+    path: ./ruleset/proxy-domain.mrs
+    interval: 86400
+  gfw-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/gfw.mrs
+    path: ./ruleset/gfw-domain.mrs
+    interval: 86400
+  gfw-ipcidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/ipcidr/gfw.mrs
+    path: ./ruleset/gfw-ipcidr.mrs
+    interval: 86400
+  regions-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/regions.mrs
+    path: ./ruleset/regions-domain.mrs
+    interval: 86400
+  cn-domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/domain/cn.mrs
+    path: ./ruleset/cn-domain.mrs
+    interval: 86400
+  cn-ipcidr:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/dodotop/route-rules/rules/mihomo/ipcidr/cn.mrs
+    path: ./ruleset/cn-ipcidr.mrs
+    interval: 86400
+
+rules:
+  - RULE-SET,direct-domain,DIRECT
+  - RULE-SET,private-domain,DIRECT
+  - RULE-SET,private-ipcidr,DIRECT,no-resolve
+  - RULE-SET,unban-domain,DIRECT
+  - RULE-SET,apple-cn-domain,DIRECT
+  - RULE-SET,google-cn-domain,DIRECT
+  - RULE-SET,microsoft-cn-domain,DIRECT
+  - RULE-SET,ai-domain,Ai
+  - RULE-SET,youtube-domain,Youtube
+  - RULE-SET,streaming-domain,Streaming
+  - RULE-SET,meta-domain,Meta
+  - RULE-SET,dev-domain,Dev
+  - RULE-SET,microsoft-domain,Proxy
+  - RULE-SET,telegram-domain,Telegram
+  - RULE-SET,telegram-ipcidr,Telegram,no-resolve
+  - RULE-SET,google-domain,Google
+  - RULE-SET,google-ipcidr,Google,no-resolve
+  - RULE-SET,proxy-domain,Proxy
+  - RULE-SET,gfw-domain,Proxy
+  - RULE-SET,gfw-ipcidr,Proxy,no-resolve
+  - RULE-SET,regions-domain,Proxy
+  - RULE-SET,cn-domain,DIRECT
+  - RULE-SET,cn-ipcidr,DIRECT,no-resolve
+  - MATCH,Proxy

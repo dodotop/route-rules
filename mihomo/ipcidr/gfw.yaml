@@ -1,0 +1,6 @@
+# name: gfw
+# format: mihomo-ipcidr-yaml
+# rules: 1 (suffix=0, exact=0, ip=1)
+# repo: https://github.com/dodotop/route-rules
+payload:
+  - '85.17.73.31/32'

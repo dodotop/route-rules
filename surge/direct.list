@@ -1,0 +1,6 @@
+# name: direct
+# format: surge-ruleset
+# rules: 2 (suffix=2, exact=0, ip=0)
+# repo: https://github.com/dodotop/route-rules
+DOMAIN-SUFFIX,baidu.com
+DOMAIN-SUFFIX,qq.com
