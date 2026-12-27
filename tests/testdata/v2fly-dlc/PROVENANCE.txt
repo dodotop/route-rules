@@ -1,0 +1,57 @@
+repo: https://github.com/v2fly/domain-list-community
+branch: master
+license: MIT
+commit_initial: 2c22408bf551d648cad456c14499ca7a508e8952
+commit_latest: 2c22408bf551d648cad456c14499ca7a508e8952
+files:
+  - data/openai
+  - data/anthropic
+  - data/google-deepmind
+  - data/netflix
+  - data/spotify
+  - data/twitch
+  - data/disney
+  - data/geolocation-cn
+  - data/youtube
+  - data/telegram
+  - data/google
+  - data/apple
+  - data/github
+  - data/twitter
+  - data/discord
+  - data/reddit
+  - data/wikimedia
+  - data/docker
+  - data/notion
+  - data/slack
+  - data/dropbox
+  - data/instagram
+  - data/whatsapp
+  - data/cloudflare
+  - data/meta
+  - data/facebook
+  - data/facebook-dev
+  - data/messenger
+  - data/meta-ai
+  - data/oculus
+  - data/threads
+  - data/microsoft
+  - data/azure
+  - data/bing
+  - data/microsoft-dev
+  - data/microsoft-pki
+  - data/msn
+  - data/onedrive
+  - data/xbox
+  - data/gitlab
+  - data/npmjs
+  - data/python
+  - data/rust
+  - data/golang
+  - data/nodejs
+  - data/jetbrains
+  - data/vercel
+  - data/hashicorp
+  - data/homebrew
+  - data/apple-dev
+notes: plus 360 transitive include closure files for data/geolocation-cn and 37 transitive include closure files for data/{disney,xbox,google,jetbrains,apple-dev,apple} pinned from the same commit 2c22408bf551d648cad456c14499ca7a508e8952.

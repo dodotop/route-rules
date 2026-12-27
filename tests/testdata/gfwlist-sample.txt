@@ -1,0 +1,22 @@
+[AutoProxy 0.2.9]
+! Synthetic offline fixture for unit tests (RFC 2606 / RFC 5737 / RFC 3849)
+||example.com
+||EXAMPLE.ORG
+||example.com
+||cdn*.example.net
+||addons.example.org/files/*/pkg.xpi
+||sub.azurewebsites.net
+|http://198.51.100.7/
+|http://203.0.113.10:8080/path
+|http://[2001:db8::42]/
+|https://app.example.net/some/path
+|https://tenant.github.io/site
+|http://*.wordpress.com
+|http://hum*.example.edu/history
+bare.example.net
+192.0.2.9
+/^https?:\/\/[^\/]+blogspot\.(.*)/
+@@||allow.example.com
+@@/^https?:\/\/exc\.example\.com$/
+.leading-dot.example.com
+*bad-wildcard.example.com

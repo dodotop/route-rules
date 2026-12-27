@@ -1,0 +1,7 @@
+repo: https://github.com/gaoyifan/china-operator-ip
+branch: ip-lists
+license: MIT
+commit: d3b9d8d54f1394aa66e73f422cb9a2cb6e1c8687
+files:
+  - china.txt
+  - china6.txt

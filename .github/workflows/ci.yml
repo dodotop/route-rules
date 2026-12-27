@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cmd/**'
+      - 'internal/**'
+      - 'rules/**'
+      - 'sources/**'
+      - 'tests/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/publish.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cmd/**'
+      - 'internal/**'
+      - 'rules/**'
+      - 'sources/**'
+      - 'tests/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/publish.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MIHOMO_VERSION: v1.19.36
+  MIHOMO_SHA256: fd5dffb1d8b3a9428fc63b42dc31c7620165cb46a76e0fe313eb1d41ef4d0f69
+  SINGBOX_VERSION: 1.14.11
+  SINGBOX_SHA256: 4ee312005becc6cdb9315508f42238d2908eac62cde895d2000aa278ec7feeec
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Cache pinned mihomo and sing-box archives
+        id: bin-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/route-rules-bins
+          key: ${{ runner.os }}-bins-${{ env.MIHOMO_VERSION }}-${{ env.MIHOMO_SHA256 }}-${{ env.SINGBOX_VERSION }}-${{ env.SINGBOX_SHA256 }}
+
+      - name: Install pinned mihomo and sing-box
+        run: |
+          set -euo pipefail
+          CACHE_DIR="${{ runner.temp }}/route-rules-bins"
+          BIN_DIR="$(mktemp -d)"
+          mkdir -p "${CACHE_DIR}"
+
+          if [ "${{ steps.bin-cache.outputs.cache-hit }}" != "true" ] || [ ! -f "${CACHE_DIR}/mihomo.gz" ]; then
+            curl --fail --show-error --location --retry 3 --proto '=https' --tlsv1.2 --max-filesize 104857600 \
+              "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-compatible-${MIHOMO_VERSION}.gz" \
+              -o "${CACHE_DIR}/mihomo.gz"
+          fi
+          echo "${MIHOMO_SHA256}  ${CACHE_DIR}/mihomo.gz" | sha256sum -c -
+          gunzip -c "${CACHE_DIR}/mihomo.gz" > "${BIN_DIR}/mihomo"
+          chmod +x "${BIN_DIR}/mihomo"
+
+          if [ "${{ steps.bin-cache.outputs.cache-hit }}" != "true" ] || [ ! -f "${CACHE_DIR}/sing-box.tar.gz" ]; then
+            curl --fail --show-error --location --retry 3 --proto '=https' --tlsv1.2 --max-filesize 104857600 \
+              "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-linux-amd64.tar.gz" \
+              -o "${CACHE_DIR}/sing-box.tar.gz"
+          fi
+          echo "${SINGBOX_SHA256}  ${CACHE_DIR}/sing-box.tar.gz" | sha256sum -c -
+          tar -xzf "${CACHE_DIR}/sing-box.tar.gz" -C "${BIN_DIR}" --strip-components=1 "sing-box-${SINGBOX_VERSION}-linux-amd64/sing-box"
+          chmod +x "${BIN_DIR}/sing-box"
+
+          echo "${BIN_DIR}" >> "${GITHUB_PATH}"
+
+      - name: Vet and race tests
+        run: |
+          go vet ./...
+          go test -race -count=1 ./...
+
+      - name: Deterministic offline build and reproducibility check
+        run: |
+          set -euo pipefail
+          OUT1="$(mktemp -d)"
+          OUT2="$(mktemp -d)"
+          OUT_LOCAL="$(mktemp -d)"
+          trap 'rm -rf "${OUT1}" "${OUT2}" "${OUT_LOCAL}"' EXIT
+
+          go run ./cmd/route-rules build \
+            --gfwlist tests/testdata/gfwlist-sample.txt \
+            --require-compilers \
+            --out "${OUT1}"
+          go run ./cmd/route-rules build \
+            --gfwlist tests/testdata/gfwlist-sample.txt \
+            --require-compilers \
+            --out "${OUT2}"
+          diff -ru "${OUT1}" "${OUT2}"
+
+          go run ./cmd/route-rules test-assertions \
+            --gfwlist tests/testdata/gfwlist-sample.txt \
+            --dist "${OUT1}"
+
+          go run ./cmd/route-rules build --skip-lists --require-compilers --out "${OUT_LOCAL}"
+          go run ./cmd/route-rules test-assertions --skip-lists --dist "${OUT_LOCAL}"

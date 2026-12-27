@@ -1,0 +1,196 @@
+name: Publish
+
+on:
+  schedule:
+    - cron: '17 20 * * *' # 04:17 UTC+8 (Beijing)
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-rules
+  cancel-in-progress: false
+
+env:
+  MIHOMO_VERSION: v1.19.36
+  MIHOMO_SHA256: fd5dffb1d8b3a9428fc63b42dc31c7620165cb46a76e0fe313eb1d41ef4d0f69
+  SINGBOX_VERSION: 1.14.11
+  SINGBOX_SHA256: 4ee312005becc6cdb9315508f42238d2908eac62cde895d2000aa278ec7feeec
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Cache pinned mihomo and sing-box archives
+        id: bin-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/route-rules-bins
+          key: ${{ runner.os }}-bins-${{ env.MIHOMO_VERSION }}-${{ env.MIHOMO_SHA256 }}-${{ env.SINGBOX_VERSION }}-${{ env.SINGBOX_SHA256 }}
+
+      - name: Install pinned mihomo and sing-box
+        run: |
+          set -euo pipefail
+          CACHE_DIR="${{ runner.temp }}/route-rules-bins"
+          BIN_DIR="$(mktemp -d)"
+          mkdir -p "${CACHE_DIR}"
+
+          if [ "${{ steps.bin-cache.outputs.cache-hit }}" != "true" ] || [ ! -f "${CACHE_DIR}/mihomo.gz" ]; then
+            curl --fail --show-error --location --retry 3 --proto '=https' --tlsv1.2 --max-filesize 104857600 \
+              "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-compatible-${MIHOMO_VERSION}.gz" \
+              -o "${CACHE_DIR}/mihomo.gz"
+          fi
+          echo "${MIHOMO_SHA256}  ${CACHE_DIR}/mihomo.gz" | sha256sum -c -
+          gunzip -c "${CACHE_DIR}/mihomo.gz" > "${BIN_DIR}/mihomo"
+          chmod +x "${BIN_DIR}/mihomo"
+
+          if [ "${{ steps.bin-cache.outputs.cache-hit }}" != "true" ] || [ ! -f "${CACHE_DIR}/sing-box.tar.gz" ]; then
+            curl --fail --show-error --location --retry 3 --proto '=https' --tlsv1.2 --max-filesize 104857600 \
+              "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_VERSION}/sing-box-${SINGBOX_VERSION}-linux-amd64.tar.gz" \
+              -o "${CACHE_DIR}/sing-box.tar.gz"
+          fi
+          echo "${SINGBOX_SHA256}  ${CACHE_DIR}/sing-box.tar.gz" | sha256sum -c -
+          tar -xzf "${CACHE_DIR}/sing-box.tar.gz" -C "${BIN_DIR}" --strip-components=1 "sing-box-${SINGBOX_VERSION}-linux-amd64/sing-box"
+          chmod +x "${BIN_DIR}/sing-box"
+
+          echo "${BIN_DIR}" >> "${GITHUB_PATH}"
+
+      - name: Fetch upstream inputs, build, verify, and publish rules branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          FETCH_DIR="$(mktemp -d)"
+          OUT_DIR="$(mktemp -d)"
+          PUB_DIR="$(mktemp -d)"
+          trap 'rm -rf "${FETCH_DIR}" "${OUT_DIR}" "${PUB_DIR}"' EXIT
+
+          go run ./cmd/route-rules fetch --out "${FETCH_DIR}"
+
+          go run ./cmd/route-rules build \
+            --fetch-dir "${FETCH_DIR}" \
+            --gfwlist "${FETCH_DIR}/gfwlist/list.txt" \
+            --require-compilers \
+            --out "${OUT_DIR}"
+
+          go run ./cmd/route-rules test-assertions \
+            --fetch-dir "${FETCH_DIR}" \
+            --gfwlist "${FETCH_DIR}/gfwlist/list.txt" \
+            --dist "${OUT_DIR}"
+
+          go run ./cmd/route-rules test-assertions \
+            --fetch-dir "${FETCH_DIR}" \
+            --gfwlist "${FETCH_DIR}/gfwlist/list.txt" \
+            --dist "${OUT_DIR}" \
+            --file tests/assertions-gfwlist.tsv
+
+          cp -a \
+            "${OUT_DIR}/mihomo" \
+            "${OUT_DIR}/sing-box" \
+            "${OUT_DIR}/surge" \
+            "${OUT_DIR}/examples" \
+            "${OUT_DIR}/README.md" \
+            "${PUB_DIR}/"
+          git -C "${PUB_DIR}" init -b rules
+          git -C "${PUB_DIR}" config user.name "github-actions[bot]"
+          git -C "${PUB_DIR}" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          REMOTE_URL="https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
+
+          PREV_COMMIT=""
+          PREV_TREE=""
+          HAS_PREV="false"
+          if git -C "${PUB_DIR}" ls-remote --exit-code --heads "${REMOTE_URL}" rules >/dev/null; then
+            LS_RC=0
+          else
+            LS_RC=$?
+          fi
+          if [ "${LS_RC}" -eq 0 ]; then
+            git -C "${PUB_DIR}" fetch --depth=1 "${REMOTE_URL}" rules
+            PREV_COMMIT="$(git -C "${PUB_DIR}" rev-parse FETCH_HEAD)"
+            PREV_TREE="$(git -C "${PUB_DIR}" rev-parse 'FETCH_HEAD^{tree}')"
+            HAS_PREV="true"
+          elif [ "${LS_RC}" -ne 2 ]; then
+            echo "failed to probe remote rules branch (exit ${LS_RC})" >&2
+            exit "${LS_RC}"
+          fi
+
+          python3 - "${PUB_DIR}" "${HAS_PREV}" <<'PY'
+          import glob, os, subprocess, sys
+
+          def count_rules(lines):
+              total = 0
+              for raw in lines:
+                  s = raw.strip()
+                  if s and not s.startswith("#"):
+                      total += 1
+              return total
+
+          pub_dir, has_prev = sys.argv[1], sys.argv[2] == "true"
+          new_total = 0
+          for path in sorted(glob.glob(os.path.join(pub_dir, "surge", "*.list"))):
+              with open(path, encoding="utf-8") as fh:
+                  new_total += count_rules(fh)
+          if new_total <= 0:
+              raise SystemExit(f"circuit breaker tripped: surge_rules={new_total} (must be > 0)")
+
+          prev_total = 0
+          if has_prev:
+              listing = subprocess.check_output(
+                  ["git", "-C", pub_dir, "ls-tree", "-r", "--name-only", "FETCH_HEAD", "surge"],
+                  text=True,
+              )
+              prev_files = sorted(
+                  f for f in listing.splitlines()
+                  if f.startswith("surge/") and f.endswith(".list") and "/" not in f[len("surge/"):]
+              )
+              for f in prev_files:
+                  body = subprocess.check_output(
+                      ["git", "-C", pub_dir, "show", f"FETCH_HEAD:{f}"],
+                      text=True,
+                  )
+                  prev_total += count_rules(body.splitlines())
+
+          if prev_total > 0:
+              if new_total * 2 < prev_total:
+                  raise SystemExit(
+                      f"circuit breaker tripped: surge_rules dropped >50% ({prev_total} -> {new_total})"
+                  )
+              print(f"circuit breaker passed: surge_rules {prev_total} -> {new_total}")
+          else:
+              print(f"circuit breaker passed (first publish): surge_rules={new_total}")
+          PY
+
+          git -C "${PUB_DIR}" add -A
+          NEW_TREE="$(git -C "${PUB_DIR}" write-tree)"
+          if [ -n "${PREV_TREE}" ] && [ "${NEW_TREE}" = "${PREV_TREE}" ]; then
+            echo "rules branch unchanged; skipping push"
+            exit 0
+          fi
+
+          if [ -n "${PREV_COMMIT}" ]; then
+            NEW_COMMIT="$(git -C "${PUB_DIR}" commit-tree "${NEW_TREE}" -p "${PREV_COMMIT}" -m "chore(rules): update compiled rule-sets")"
+          else
+            NEW_COMMIT="$(git -C "${PUB_DIR}" commit-tree "${NEW_TREE}" -m "chore(rules): update compiled rule-sets")"
+          fi
+          git -C "${PUB_DIR}" push "${REMOTE_URL}" "${NEW_COMMIT}:refs/heads/rules"

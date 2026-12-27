@@ -1,0 +1,351 @@
+# Single configuration SSOT: auto-exports atomic tags as views, plus bundles for compositions.
+# Atomic tag -> view mapping: gfw:blocked -> gfw, gfw:unban -> unban, geo:<cc> -> <cc>,
+# svc:<name> -> <name>, cat:<name> -> <name>.
+# Inheritance: svc:* and cat:* inherit downward from multi-label suffixes; gfw:* and geo:* never inherit.
+bundles:
+  ai: [openai, anthropic, gemini]
+  meta: [facebook, instagram, whatsapp]
+  microsoft: [github, onedrive]
+  streaming: [youtube, netflix, disney, spotify, twitch]
+sources:
+  - name: manual
+    priority: 100
+    local: true
+    lists:
+      - path: rules/cn.list
+        mode: merge
+        tags: [geo:cn]
+      - path: rules/regions.list
+        mode: merge
+        tags: [cat:regions]
+      - path: rules/private.list
+        mode: merge
+        tags: [cat:private]
+      - path: rules/google.list
+        mode: merge
+        tags: [svc:google]
+      - path: rules/telegram.list
+        mode: merge
+        tags: [svc:telegram]
+      - path: rules/direct.list
+        mode: merge
+        tags: [cat:direct]
+      - path: rules/proxy.list
+        mode: merge
+        tags: [cat:proxy]
+      - path: rules/ai.list
+        mode: merge
+        tags: [cat:ai]
+  - name: telegram-official
+    priority: 75
+    homepage: https://core.telegram.org/resources/cidr.txt
+    lists:
+      - path: tests/testdata/telegram-official/cidr.txt
+        url: https://core.telegram.org/resources/cidr.txt
+        format: cidr
+        mode: merge
+        tags: [svc:telegram]
+  - name: v2fly-dlc
+    priority: 50
+    license: MIT
+    license_url: https://opensource.org/licenses/MIT
+    homepage: https://github.com/v2fly/domain-list-community
+    archive_url: https://codeload.github.com/v2fly/domain-list-community/tar.gz/refs/heads/master
+    archive_dir: tests/testdata/v2fly-dlc
+    lists:
+      - path: tests/testdata/v2fly-dlc/openai
+        format: dlc
+        mode: merge
+        tags: [svc:openai, cat:ai]
+        exclude: [livekit.cloud]
+      - path: tests/testdata/v2fly-dlc/anthropic
+        format: dlc
+        mode: merge
+        tags: [svc:anthropic, cat:ai]
+      - path: tests/testdata/v2fly-dlc/google-deepmind
+        format: dlc
+        mode: merge
+        tags: [svc:gemini, svc:google, cat:ai]
+      - path: tests/testdata/v2fly-dlc/netflix
+        format: dlc
+        mode: merge
+        tags: [svc:netflix, cat:streaming]
+      - path: tests/testdata/v2fly-dlc/spotify
+        format: dlc
+        mode: merge
+        tags: [svc:spotify, cat:streaming]
+      - path: tests/testdata/v2fly-dlc/twitch
+        format: dlc
+        mode: merge
+        tags: [svc:twitch, cat:streaming]
+      - path: tests/testdata/v2fly-dlc/disney
+        format: dlc
+        mode: merge
+        expand_includes: true
+        tags: [svc:disney, cat:streaming]
+        exclude: [shanghaidisneyresort.com]
+      - path: tests/testdata/v2fly-dlc/geolocation-cn
+        expand_includes: true
+        format: dlc
+        mode: merge
+        tags: [geo:cn]
+      - path: tests/testdata/v2fly-dlc/youtube
+        format: dlc
+        mode: merge
+        tags: [svc:youtube]
+        exclude_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/telegram
+        format: dlc
+        mode: merge
+        tags: [svc:telegram]
+      - path: tests/testdata/v2fly-dlc/google
+        format: dlc
+        mode: merge
+        expand_includes: true
+        tags: [svc:google]
+        exclude_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/google
+        format: dlc
+        mode: merge
+        expand_includes: true
+        tags: [svc:google-cn]
+        include_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/apple
+        format: dlc
+        mode: merge
+        expand_includes: true
+        tags: [svc:apple-cn]
+        include_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/github
+        format: dlc
+        mode: merge
+        tags: [cat:proxy, svc:github, cat:microsoft, cat:dev]
+      - path: tests/testdata/v2fly-dlc/twitter
+        format: dlc
+        mode: merge
+        tags: [cat:proxy]
+      - path: tests/testdata/v2fly-dlc/discord
+        format: dlc
+        mode: merge
+        tags: [cat:proxy]
+      - path: tests/testdata/v2fly-dlc/reddit
+        format: dlc
+        mode: merge
+        tags: [cat:proxy]
+      - path: tests/testdata/v2fly-dlc/wikimedia
+        format: dlc
+        mode: merge
+        tags: [cat:proxy]
+      - path: tests/testdata/v2fly-dlc/docker
+        format: dlc
+        mode: merge
+        tags: [cat:proxy, cat:dev]
+      - path: tests/testdata/v2fly-dlc/notion
+        format: dlc
+        mode: merge
+        tags: [cat:proxy]
+      - path: tests/testdata/v2fly-dlc/slack
+        format: dlc
+        mode: merge
+        tags: [cat:proxy]
+      - path: tests/testdata/v2fly-dlc/dropbox
+        format: dlc
+        mode: merge
+        tags: [cat:proxy]
+      - path: tests/testdata/v2fly-dlc/instagram
+        format: dlc
+        mode: merge
+        tags: [cat:proxy, svc:instagram, cat:meta]
+      - path: tests/testdata/v2fly-dlc/whatsapp
+        format: dlc
+        mode: merge
+        tags: [cat:proxy, svc:whatsapp, cat:meta]
+      - path: tests/testdata/v2fly-dlc/cloudflare
+        format: dlc
+        mode: merge
+        tags: [cat:proxy, cat:dev]
+      - path: tests/testdata/v2fly-dlc/facebook
+        format: dlc
+        mode: merge
+        tags: [svc:facebook, cat:meta]
+      - path: tests/testdata/v2fly-dlc/facebook-dev
+        format: dlc
+        mode: merge
+        tags: [svc:facebook, cat:meta]
+      - path: tests/testdata/v2fly-dlc/meta
+        format: dlc
+        mode: merge
+        tags: [cat:meta]
+      - path: tests/testdata/v2fly-dlc/messenger
+        format: dlc
+        mode: merge
+        tags: [cat:meta]
+      - path: tests/testdata/v2fly-dlc/oculus
+        format: dlc
+        mode: merge
+        tags: [cat:meta]
+      - path: tests/testdata/v2fly-dlc/threads
+        format: dlc
+        mode: merge
+        tags: [cat:meta]
+      - path: tests/testdata/v2fly-dlc/meta-ai
+        format: dlc
+        mode: merge
+        tags: [cat:meta, cat:ai]
+      - path: tests/testdata/v2fly-dlc/microsoft
+        format: dlc
+        mode: merge
+        tags: [svc:microsoft-cn]
+        include_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/microsoft
+        format: dlc
+        mode: merge
+        tags: [cat:microsoft]
+        exclude_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/azure
+        format: dlc
+        mode: merge
+        tags: [svc:microsoft-cn]
+        include_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/azure
+        format: dlc
+        mode: merge
+        tags: [cat:microsoft]
+        exclude_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/bing
+        format: dlc
+        mode: merge
+        tags: [svc:microsoft-cn]
+        include_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/bing
+        format: dlc
+        mode: merge
+        tags: [cat:microsoft]
+        exclude_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/microsoft-dev
+        format: dlc
+        mode: merge
+        tags: [svc:microsoft-cn]
+        include_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/microsoft-dev
+        format: dlc
+        mode: merge
+        tags: [cat:microsoft, cat:dev]
+        exclude_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/msn
+        format: dlc
+        mode: merge
+        tags: [svc:microsoft-cn]
+        include_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/msn
+        format: dlc
+        mode: merge
+        tags: [cat:microsoft]
+        exclude_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/xbox
+        format: dlc
+        mode: merge
+        tags: [svc:microsoft-cn]
+        include_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/xbox
+        format: dlc
+        mode: merge
+        expand_includes: true
+        tags: [cat:microsoft]
+        exclude_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/microsoft-pki
+        format: dlc
+        mode: merge
+        tags: [cat:microsoft]
+      - path: tests/testdata/v2fly-dlc/onedrive
+        format: dlc
+        mode: merge
+        tags: [svc:onedrive, cat:microsoft]
+      - path: tests/testdata/v2fly-dlc/gitlab
+        format: dlc
+        mode: merge
+        tags: [cat:dev]
+      - path: tests/testdata/v2fly-dlc/npmjs
+        format: dlc
+        mode: merge
+        tags: [cat:dev]
+      - path: tests/testdata/v2fly-dlc/python
+        format: dlc
+        mode: merge
+        tags: [cat:dev]
+      - path: tests/testdata/v2fly-dlc/rust
+        format: dlc
+        mode: merge
+        tags: [cat:dev]
+      - path: tests/testdata/v2fly-dlc/golang
+        format: dlc
+        mode: merge
+        tags: [cat:dev]
+      - path: tests/testdata/v2fly-dlc/nodejs
+        format: dlc
+        mode: merge
+        tags: [cat:dev]
+      - path: tests/testdata/v2fly-dlc/jetbrains
+        format: dlc
+        mode: merge
+        expand_includes: true
+        tags: [cat:dev]
+        exclude_attrs: ['@cn']
+      - path: tests/testdata/v2fly-dlc/vercel
+        format: dlc
+        mode: merge
+        tags: [cat:dev]
+      - path: tests/testdata/v2fly-dlc/hashicorp
+        format: dlc
+        mode: merge
+        tags: [cat:dev]
+      - path: tests/testdata/v2fly-dlc/homebrew
+        format: dlc
+        mode: merge
+        tags: [cat:dev]
+      - path: tests/testdata/v2fly-dlc/apple-dev
+        format: dlc
+        mode: merge
+        expand_includes: true
+        tags: [cat:dev]
+        exclude_attrs: ['@cn']
+  - name: metacubex
+    priority: 45
+    license: GPL-3.0
+    license_url: https://www.gnu.org/licenses/gpl-3.0.txt
+    homepage: https://github.com/MetaCubeX/meta-rules-dat
+    lists:
+      - path: tests/testdata/metacubex/category-ai-!cn.list
+        url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
+        format: domain
+        mode: merge
+        tags: [cat:ai]
+        exclude: [livekit.cloud]
+      - path: tests/testdata/metacubex/apple-cn.list
+        url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.list
+        format: domain
+        mode: merge
+        tags: [svc:apple-cn]
+  - name: china-operator-ip
+    priority: 30
+    license: MIT
+    license_url: https://opensource.org/licenses/MIT
+    homepage: https://github.com/gaoyifan/china-operator-ip
+    lists:
+      - path: tests/testdata/china-operator-ip/china.txt
+        url: https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt
+        format: cidr
+        mode: merge
+        tags: [geo:cn]
+      - path: tests/testdata/china-operator-ip/china6.txt
+        url: https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china6.txt
+        format: cidr
+        mode: merge
+        tags: [geo:cn]
+  - name: gfwlist
+    priority: 10
+    adapter: autoproxy
+    url: https://raw.githubusercontent.com/gfwlist/gfwlist/master/list.txt
+    license: LGPL-2.1
+    license_url: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+    homepage: https://github.com/gfwlist/gfwlist

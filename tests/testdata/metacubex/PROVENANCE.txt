@@ -1,0 +1,7 @@
+repo: https://github.com/MetaCubeX/meta-rules-dat
+branch: meta
+license: GPL-3.0
+commit: a8dc064e04882da27e3fd19c22c4f9498b235c66
+files:
+  - geo/geosite/category-ai-!cn.list
+  - geo/geosite/apple-cn.list

@@ -1,0 +1,29 @@
+# Single-view assertions for local-only builds (--skip-lists)
+# target	ruleset	expect
+example.cn	cn	match
+example.jp	regions	match
+example.com	regions	no-match
+www.apple.com	cn	no-match
+www.apple.com	unban	no-match
+www.apple.com	gfw	no-match
+8.8.8.8	google	match
+8.8.4.4	google	no-match
+2001:4860:4860::8888	google	match
+www.google.com	google	match
+legra.ph	telegram	match
+swiftgram.app	telegram	match
+nekogram.app	telegram	match
+unigram.me	telegram	match
+baidu.com	direct	match
+qq.com	direct	match
+example.com	direct	no-match
+example.com	proxy	no-match
+192.168.1.1	private	match
+10.20.30.40	private	match
+100.64.0.1	private	match
+fe80::1	private	match
+home.arpa	private	match
+printer.local	private	match
+192.0.2.1	private	match
+224.0.0.251	private	match
+1.1.1.1	private	no-match
