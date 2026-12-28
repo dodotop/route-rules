@@ -1,8 +1,9 @@
 # name: proxy
 # format: mihomo-domain-yaml
-# rules: 321 (suffix=289, exact=32, ip=0)
+# rules: 326 (suffix=294, exact=32, ip=0)
 # repo: https://github.com/dodotop/route-rules
 payload:
+  - '+.1password.com'
   - '+.achat-followers-instagram.com'
   - '+.acheter-followers-instagram.com'
   - '+.acheterdesfollowersinstagram.com'
@@ -10,6 +11,7 @@ payload:
   - '+.addtodropbox.com'
   - '+.airhorn.solutions'
   - '+.airhornbot.com'
+  - '+.arc.net'
   - '+.argotunnel.com'
   - '+.atom.io'
   - '+.bigbeans.solutions'
@@ -60,6 +62,8 @@ payload:
   - '+.dash.ai'
   - '+.db.tt'
   - '+.dependabot.com'
+  - '+.diabrowser.com'
+  - '+.diabrowser.engineering'
   - '+.dis.gd'
   - '+.discord-activities.com'
   - '+.discord.co'
@@ -209,6 +213,7 @@ payload:
   - '+.pages.dev'
   - '+.periscope.tv'
   - '+.pscp.tv'
+  - '+.push.apple.com'
   - '+.r2.dev'
   - '+.redd.it'
   - '+.reddit.app.link'

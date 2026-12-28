@@ -1,6 +1,6 @@
 # name: cn
 # format: surge-ruleset
-# rules: 11723 (suffix=6281, exact=12, ip=5430)
+# rules: 11703 (suffix=6261, exact=12, ip=5430)
 # repo: https://github.com/dodotop/route-rules
 DOMAIN-SUFFIX,00cdn.com
 DOMAIN-SUFFIX,0123456789.com
@@ -561,6 +561,7 @@ DOMAIN-SUFFIX,aliyun-iot-share.com
 DOMAIN-SUFFIX,aliyun.com
 DOMAIN-SUFFIX,aliyuncdn.com
 DOMAIN-SUFFIX,aliyuncdn.net
+DOMAIN-SUFFIX,aliyuncs.com
 DOMAIN-SUFFIX,aliyundrive.cloud
 DOMAIN-SUFFIX,aliyundrive.com
 DOMAIN-SUFFIX,aliyundrive.net
@@ -1476,11 +1477,6 @@ DOMAIN-SUFFIX,cmpassport.com
 DOMAIN-SUFFIX,cmpay.com
 DOMAIN-SUFFIX,cmread.com
 DOMAIN-SUFFIX,cn
-DOMAIN-SUFFIX,cn-beijing.aliyuncs.com
-DOMAIN-SUFFIX,cn-chengdu.aliyuncs.com
-DOMAIN-SUFFIX,cn-guangzhou.aliyuncs.com
-DOMAIN-SUFFIX,cn-hangzhou.aliyuncs.com
-DOMAIN-SUFFIX,cn-shanghai.aliyuncs.com
 DOMAIN-SUFFIX,cn.pool.ntp.org
 DOMAIN-SUFFIX,cnanzhi.com
 DOMAIN-SUFFIX,cnb.cool
@@ -2630,7 +2626,6 @@ DOMAIN-SUFFIX,hongxiu.com
 DOMAIN-SUFFIX,hongyuanqh.com
 DOMAIN-SUFFIX,honor.com
 DOMAIN-SUFFIX,honorfile.com
-DOMAIN-SUFFIX,hotfix-api.aliyuncs.com
 DOMAIN-SUFFIX,hotread.com
 DOMAIN-SUFFIX,houdao.com
 DOMAIN-SUFFIX,houyicaiji.com
@@ -3608,7 +3603,6 @@ DOMAIN-SUFFIX,llsserver.com
 DOMAIN-SUFFIX,lnlib.net
 DOMAIN-SUFFIX,local-ip.online
 DOMAIN-SUFFIX,lofter.com
-DOMAIN-SUFFIX,log-global.aliyuncs.com
 DOMAIN-SUFFIX,logiseasy.com
 DOMAIN-SUFFIX,longhoo.net
 DOMAIN-SUFFIX,longmenshuju.com
@@ -4119,19 +4113,6 @@ DOMAIN-SUFFIX,originalvod.com
 DOMAIN-SUFFIX,osbdf.com
 DOMAIN-SUFFIX,oschina.net
 DOMAIN-SUFFIX,oshwhub.com
-DOMAIN-SUFFIX,oss-cn-beijing.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-chengdu.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-guangzhou.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-hangzhou.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-heyuan.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-huhehaote.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-nanjing.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-qingdao.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-shanghai.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-shenzhen.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-wulanchabu.aliyuncs.com
-DOMAIN-SUFFIX,oss-cn-zhangjiakou.aliyuncs.com
-DOMAIN-SUFFIX,oss-enet.aliyuncs.com
 DOMAIN-SUFFIX,ottcn.com
 DOMAIN-SUFFIX,oupeng.com
 DOMAIN-SUFFIX,ourdvsss.com
@@ -4436,7 +4417,6 @@ DOMAIN-SUFFIX,realmebbs.com
 DOMAIN-SUFFIX,realmemobile.com
 DOMAIN-SUFFIX,redenmc.com
 DOMAIN-SUFFIX,redmagic.com
-DOMAIN-SUFFIX,registry.aliyuncs.com
 DOMAIN-SUFFIX,renren-inc.com
 DOMAIN-SUFFIX,renren.com
 DOMAIN-SUFFIX,renrendoc.com

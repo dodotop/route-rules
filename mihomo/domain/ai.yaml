@@ -1,6 +1,6 @@
 # name: ai
 # format: mihomo-domain-yaml
-# rules: 250 (suffix=196, exact=54, ip=0)
+# rules: 253 (suffix=198, exact=55, ip=0)
 # repo: https://github.com/dodotop/route-rules
 payload:
   - '+.agentclientprotocol.com'
@@ -163,6 +163,7 @@ payload:
   - '+.opencode.ai'
   - '+.openrouter.ai'
   - '+.openspec.dev'
+  - '+.orca.dev'
   - '+.oystermercury.top'
   - '+.perplexity.ai'
   - '+.perplexity.com'
@@ -178,6 +179,7 @@ payload:
   - '+.sider.ai'
   - '+.sora.com'
   - '+.spicywriter.com'
+  - '+.stitch.google.com'
   - '+.stitch.withgoogle.com'
   - '+.suno.ai'
   - '+.suno.com'
@@ -251,5 +253,6 @@ payload:
   - 'production-openaicom-storage.azureedge.net'
   - 'robinfrontend-pa.googleapis.com'
   - 'servd-anthropic-website.b-cdn.net'
+  - 'stitch.googleapis.com'
   - 'webchannel-alkalimakersuite-pa.clients.google.com'
   - 'webchannel-alkalimakersuite-pa.clients6.google.com'

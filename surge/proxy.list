@@ -1,7 +1,8 @@
 # name: proxy
 # format: surge-ruleset
-# rules: 321 (suffix=289, exact=32, ip=0)
+# rules: 326 (suffix=294, exact=32, ip=0)
 # repo: https://github.com/dodotop/route-rules
+DOMAIN-SUFFIX,1password.com
 DOMAIN-SUFFIX,achat-followers-instagram.com
 DOMAIN-SUFFIX,acheter-followers-instagram.com
 DOMAIN-SUFFIX,acheterdesfollowersinstagram.com
@@ -9,6 +10,7 @@ DOMAIN-SUFFIX,acheterfollowersinstagram.com
 DOMAIN-SUFFIX,addtodropbox.com
 DOMAIN-SUFFIX,airhorn.solutions
 DOMAIN-SUFFIX,airhornbot.com
+DOMAIN-SUFFIX,arc.net
 DOMAIN-SUFFIX,argotunnel.com
 DOMAIN-SUFFIX,atom.io
 DOMAIN-SUFFIX,bigbeans.solutions
@@ -59,6 +61,8 @@ DOMAIN-SUFFIX,compose-spec.io
 DOMAIN-SUFFIX,dash.ai
 DOMAIN-SUFFIX,db.tt
 DOMAIN-SUFFIX,dependabot.com
+DOMAIN-SUFFIX,diabrowser.com
+DOMAIN-SUFFIX,diabrowser.engineering
 DOMAIN-SUFFIX,dis.gd
 DOMAIN-SUFFIX,discord-activities.com
 DOMAIN-SUFFIX,discord.co
@@ -208,6 +212,7 @@ DOMAIN-SUFFIX,pacloudflare.com
 DOMAIN-SUFFIX,pages.dev
 DOMAIN-SUFFIX,periscope.tv
 DOMAIN-SUFFIX,pscp.tv
+DOMAIN-SUFFIX,push.apple.com
 DOMAIN-SUFFIX,r2.dev
 DOMAIN-SUFFIX,redd.it
 DOMAIN-SUFFIX,reddit.app.link
