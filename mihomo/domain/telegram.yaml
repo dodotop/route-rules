@@ -1,6 +1,6 @@
 # name: telegram
 # format: mihomo-domain-yaml
-# rules: 25 (suffix=25, exact=0, ip=0)
+# rules: 26 (suffix=26, exact=0, ip=0)
 # repo: https://github.com/dodotop/route-rules
 payload:
   - '+.cdn-telegram.org'
@@ -11,6 +11,7 @@ payload:
   - '+.legra.ph'
   - '+.nekogram.app'
   - '+.quiz.directory'
+  - '+.stel.com'
   - '+.swiftgram.app'
   - '+.t.me'
   - '+.tdesktop.com'

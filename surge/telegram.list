@@ -1,6 +1,6 @@
 # name: telegram
 # format: surge-ruleset
-# rules: 36 (suffix=25, exact=0, ip=11)
+# rules: 37 (suffix=26, exact=0, ip=11)
 # repo: https://github.com/dodotop/route-rules
 DOMAIN-SUFFIX,cdn-telegram.org
 DOMAIN-SUFFIX,comments.app
@@ -10,6 +10,7 @@ DOMAIN-SUFFIX,graph.org
 DOMAIN-SUFFIX,legra.ph
 DOMAIN-SUFFIX,nekogram.app
 DOMAIN-SUFFIX,quiz.directory
+DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,swiftgram.app
 DOMAIN-SUFFIX,t.me
 DOMAIN-SUFFIX,tdesktop.com
