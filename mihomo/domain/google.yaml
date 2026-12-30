@@ -1,6 +1,6 @@
 # name: google
 # format: mihomo-domain-yaml
-# rules: 796 (suffix=793, exact=3, ip=0)
+# rules: 797 (suffix=794, exact=3, ip=0)
 # repo: https://github.com/dodotop/route-rules
 payload:
   - '+.0emm.com'
@@ -220,6 +220,7 @@ payload:
   - '+.google-syndication.com'
   - '+.google.ad'
   - '+.google.ae'
+  - '+.google.ai'
   - '+.google.al'
   - '+.google.am'
   - '+.google.as'

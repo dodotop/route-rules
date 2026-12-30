@@ -1,6 +1,6 @@
 # name: ai
 # format: mihomo-domain-yaml
-# rules: 253 (suffix=198, exact=55, ip=0)
+# rules: 254 (suffix=199, exact=55, ip=0)
 # repo: https://github.com/dodotop/route-rules
 payload:
   - '+.agentclientprotocol.com'
@@ -97,6 +97,7 @@ payload:
   - '+.gemma.ai'
   - '+.generativeai.google'
   - '+.githubcopilot.com'
+  - '+.google.ai'
   - '+.grazie.ai'
   - '+.grazie.aws.intellij.net'
   - '+.grok.com'

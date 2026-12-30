@@ -1,6 +1,6 @@
 # name: ai
 # format: surge-ruleset
-# rules: 253 (suffix=198, exact=55, ip=0)
+# rules: 254 (suffix=199, exact=55, ip=0)
 # repo: https://github.com/dodotop/route-rules
 DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,ai.dev
@@ -96,6 +96,7 @@ DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,grazie.ai
 DOMAIN-SUFFIX,grazie.aws.intellij.net
 DOMAIN-SUFFIX,grok.com

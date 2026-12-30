@@ -1,6 +1,6 @@
 # name: gemini
 # format: surge-ruleset
-# rules: 63 (suffix=31, exact=32, ip=0)
+# rules: 64 (suffix=32, exact=32, ip=0)
 # repo: https://github.com/dodotop/route-rules
 DOMAIN-SUFFIX,ai.dev
 DOMAIN-SUFFIX,ai.google.dev
@@ -20,6 +20,7 @@ DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,jules.google
 DOMAIN-SUFFIX,jules.google.com
 DOMAIN-SUFFIX,labs.google

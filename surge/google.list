@@ -1,6 +1,6 @@
 # name: google
 # format: surge-ruleset
-# rules: 798 (suffix=793, exact=3, ip=2)
+# rules: 799 (suffix=794, exact=3, ip=2)
 # repo: https://github.com/dodotop/route-rules
 DOMAIN-SUFFIX,0emm.com
 DOMAIN-SUFFIX,1e100.net
@@ -219,6 +219,7 @@ DOMAIN-SUFFIX,google-access.net
 DOMAIN-SUFFIX,google-syndication.com
 DOMAIN-SUFFIX,google.ad
 DOMAIN-SUFFIX,google.ae
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,google.al
 DOMAIN-SUFFIX,google.am
 DOMAIN-SUFFIX,google.as
