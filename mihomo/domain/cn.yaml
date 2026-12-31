@@ -1,6 +1,6 @@
 # name: cn
 # format: mihomo-domain-yaml
-# rules: 6293 (suffix=6281, exact=12, ip=0)
+# rules: 6295 (suffix=6283, exact=12, ip=0)
 # repo: https://github.com/dodotop/route-rules
 payload:
   - '+.00cdn.com'
@@ -2009,6 +2009,7 @@ payload:
   - '+.eefcdn.com'
   - '+.eefocus.com'
   - '+.eeyy.com'
+  - '+.effirst.com'
   - '+.eflycloud.com'
   - '+.egsea.com'
   - '+.ehaier.com'
@@ -4017,6 +4018,7 @@ payload:
   - '+.nfpeople.com'
   - '+.ngabbs.com'
   - '+.ngacn.cc'
+  - '+.ngarihealth.com'
   - '+.nia-teams.com'
   - '+.nic.xin'
   - '+.nicaifu.com'

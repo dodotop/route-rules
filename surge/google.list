@@ -1,6 +1,6 @@
 # name: google
 # format: surge-ruleset
-# rules: 799 (suffix=794, exact=3, ip=2)
+# rules: 800 (suffix=795, exact=3, ip=2)
 # repo: https://github.com/dodotop/route-rules
 DOMAIN-SUFFIX,0emm.com
 DOMAIN-SUFFIX,1e100.net
@@ -433,6 +433,7 @@ DOMAIN-SUFFIX,googleearth.com
 DOMAIN-SUFFIX,googlefiber.com
 DOMAIN-SUFFIX,googlefiber.net
 DOMAIN-SUFFIX,googlefinland.com
+DOMAIN-SUFFIX,googlegroups.com
 DOMAIN-SUFFIX,googlemail.com
 DOMAIN-SUFFIX,googlemaps.com
 DOMAIN-SUFFIX,googlepagecreator.com
