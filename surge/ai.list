@@ -1,6 +1,6 @@
 # name: ai
 # format: surge-ruleset
-# rules: 254 (suffix=199, exact=55, ip=0)
+# rules: 255 (suffix=200, exact=55, ip=0)
 # repo: https://github.com/dodotop/route-rules
 DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,ai.dev
@@ -197,6 +197,7 @@ DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,vibes.ai
 DOMAIN-SUFFIX,windsurf.build
 DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,workbuddy.ai
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,youmind.ai
 DOMAIN-SUFFIX,youmind.com
